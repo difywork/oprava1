@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VŠ efektivně – homepage test</title>
+  <style>
+    :root {
+      --text: #07111f;
+      --muted: #40516a;
+      --blue: #2563eb;
+      --violet: #5b3ff2;
+      --purple: #6d5cff;
+      --border: rgba(15, 23, 42, .09);
+      --surface: rgba(255,255,255,.78);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: #f6f9ff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 18px 0 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.66));
+      backdrop-filter: blur(18px);
+    }
+
+    .header {
+      width: min(1488px, calc(100% - 48px));
+      min-height: 76px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 34px;
+      padding: 0 26px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 18px 42px rgba(15,23,42,.06), inset 0 1px 0 rgba(255,255,255,.86);
+    }
+
+    .brand-logo {
+      width: 170px;
+      height: auto;
+      display: block;
+    }
+
+    .logo-brand {
+      min-width: 220px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #4f46e5;
+      background: linear-gradient(135deg, rgba(37,99,235,.10), rgba(109,92,255,.14));
+      border: 1px solid rgba(79,70,229,.18);
+      font-weight: 900;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.18rem;
+      letter-spacing: -.024em;
+      line-height: 1;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 4px;
+      color: #64748b;
+      font-size: .72rem;
+      line-height: 1;
+      font-weight: 650;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 2.4vw, 38px);
+    }
+
+    .nav a {
+      position: relative;
+      color: #28364d;
+      font-size: .96rem;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -.012em;
+      padding: 12px 0;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--violet));
+      opacity: 0;
+      transform: scaleX(.55);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .nav a:hover::after {
+      opacity: .72;
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-btn {
+      min-height: 52px;
+      min-width: 188px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 22px;
+      border-radius: 15px;
+      font-size: .94rem;
+      font-weight: 810;
+      letter-spacing: -.012em;
+    }
+
+    .header-btn.primary {
+      color: white;
+      border: 1px solid rgba(255,255,255,.34);
+      background: linear-gradient(90deg, #4b21db 0%, #5c36ee 52%, #7368ff 100%);
+      box-shadow: 0 16px 34px rgba(79,70,229,.22), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    .header-btn.secondary {
+      color: var(--text);
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.68);
+      box-shadow: 0 12px 28px rgba(15,23,42,.055), inset 0 1px 0 rgba(255,255,255,.82);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: calc(100vh - 108px);
+      padding: clamp(54px, 5.2vw, 76px) 0 clamp(120px, 10vw, 148px);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(84,142,255,.09), transparent 28%),
+        radial-gradient(circle at 92% 16%, rgba(124,87,255,.13), transparent 31%),
+        linear-gradient(180deg, #fbfdff 0%, #f5f9ff 54%, #eef5fd 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(37,99,235,.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,.028) 1px, transparent 1px),
+        linear-gradient(135deg, transparent 0 51%, rgba(96,111,255,.060) 51% 100%);
+      background-size: 34px 34px, 34px 34px, 100% 100%;
+    }
+
+    .hero-grid {
+      width: min(1488px, calc(100% - 48px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(590px, .9fr) minmax(660px, 1.1fr);
+      gap: clamp(48px, 5vw, 78px);
+      align-items: center;
+    }
+
+    .copy { max-width: 690px; }
+
+    .badge {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(37,99,235,.14);
+      background: rgba(255,255,255,.78);
+      color: #1d4ed8;
+      font-size: .95rem;
+      font-weight: 730;
+      box-shadow: 0 10px 24px rgba(37,99,235,.075), inset 0 1px 0 rgba(255,255,255,.84);
+    }
+
+    .heading {
+      max-width: 13.7ch;
+      margin: 30px 0 0;
+      color: var(--text);
+      font-size: clamp(3.7rem, 5.08vw, 5.92rem);
+      line-height: .97;
+      letter-spacing: -.056em;
+      font-weight: 820;
+    }
+
+    .heading .gradient {
+      background: linear-gradient(95deg, #275eef 0%, #505bff 46%, #7657ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 24px 0 0;
+      color: #3f4f66;
+      font-size: 1.05rem;
+      line-height: 1.62;
+      letter-spacing: -.012em;
+    }
+
+    .chips {
+      width: min(760px, 100%);
+      max-width: 760px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+    }
+
+    .chip-break {
+      flex-basis: 100%;
+      height: 0;
+    }
+
+    .chip {
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111,128,166,.17);
+      background: rgba(255,255,255,.70);
+      box-shadow: 0 4px 12px rgba(15,23,42,.028), inset 0 1px 0 rgba(255,255,255,.84);
+      color: #2b3850;
+      font-size: .78rem;
+      font-weight: 740;
+      white-space: nowrap;
+    }
+
+    .chip i {
+      width: 16px;
+      height: 16px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      font-style: normal;
+      font-size: 10px;
+      font-weight: 900;
+      color: #635bff;
+      background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(245,247,255,.94));
+      box-shadow: inset 0 0 0 1px rgba(99,91,255,.18), 0 2px 6px rgba(99,91,255,.08);
+    }
+
+    .cta-row {
+      margin-top: 30px;
+      display: flex;
+    }
+
+    .primary-cta {
+      min-width: 236px;
+      min-height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 30px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.36);
+      background: linear-gradient(90deg, #4b21db 0%, #6037f0 54%, #7667ff 100%);
+      color: #fff;
+      font-size: 1.02rem;
+      font-weight: 820;
+      letter-spacing: -.012em;
+      box-shadow: 0 18px 38px rgba(79,70,229,.24), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    .visual {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      justify-self: end;
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      z-index: -1;
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 22% 8%, rgba(68,112,255,.13), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(137,102,255,.16), transparent 32%),
+        linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.18));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.86);
+    }
+
+    .visual-frame {
+      width: 100%;
+      aspect-ratio: 800 / 598;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.84);
+      background:
+        radial-gradient(circle at 58% 44%, rgba(255,255,255,.48), transparent 22%),
+        radial-gradient(circle at 82% 23%, rgba(255,244,210,.52), transparent 18%),
+        linear-gradient(135deg, rgba(230,237,255,.92), rgba(184,192,255,.82) 52%, rgba(235,222,255,.94));
+      box-shadow: 0 26px 66px rgba(77,89,200,.16), 0 10px 30px rgba(15,23,42,.065), inset 0 1px 0 rgba(255,255,255,.82);
+      overflow: hidden;
+      position: relative;
+    }
+
+    
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .mock-card {
+      position: absolute;
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(255,255,255,.62);
+      box-shadow: 0 14px 30px rgba(77,89,200,.11);
+      color: #5b5fc7;
+      font-weight: 760;
+      font-size: .85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .mock-card.one { left: 7%; top: 9%; width: 22%; height: 62%; }
+    .mock-card.two { left: 33%; top: 18%; width: 14%; height: 14%; transform: rotate(-7deg); }
+    .mock-card.three { right: 14%; top: 20%; width: 18%; height: 16%; transform: rotate(5deg); }
+    .mock-student {
+      position: absolute;
+      left: 38%;
+      top: 34%;
+      width: 26%;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      background: radial-gradient(circle at 46% 30%, #f7d8c8 0 18%, #1d4ed8 19% 52%, #162b5f 53% 100%);
+      box-shadow: 0 28px 46px rgba(41,67,160,.24);
+    }
+
+    .desk {
+      position: absolute;
+      left: 33%;
+      bottom: 10%;
+      width: 45%;
+      height: 16%;
+      border-radius: 26px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.70);
+      box-shadow: 0 20px 36px rgba(77,89,200,.12);
+    }
+
+    .trust-strip {
+      position: absolute;
+      left: 50%;
+      bottom: -45px;
+      transform: translateX(-50%);
+      width: min(600px, calc(100% - 78px));
+      min-height: 74px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 22px;
+      border: 1px solid rgba(125,111,255,.16);
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 18px 42px rgba(77,89,200,.13), inset 0 1px 0 rgba(255,255,255,.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .trust-item, .proof-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 10px;
+      align-items: center;
+    }
+
+    .trust-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #4f46e5;
+      background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.88), transparent 38%), linear-gradient(135deg, rgba(53,102,255,.18), rgba(126,91,255,.20));
+      box-shadow: inset 0 0 0 1px rgba(79,70,229,.20), 0 7px 16px rgba(80,87,220,.10);
+      font-size: 16px;
+    }
+
+    .trust-title, .proof-title {
+      display: block;
+      color: #26354c;
+      font-size: .79rem;
+      font-weight: 830;
+      line-height: 1.1;
+    }
+
+    .trust-copy, .proof-copy {
+      display: block;
+      margin-top: 3px;
+      color: #64748b;
+      font-size: .74rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .proof-bar {
+      position: absolute;
+      left: clamp(22px, 5.6vw, 92px);
+      bottom: 14px;
+      width: min(784px, calc(100vw - 56px));
+      min-height: 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(99,116,140,.10);
+      background: rgba(255,255,255,.74);
+      box-shadow: 0 10px 24px rgba(15,23,42,.045), inset 0 1px 0 rgba(255,255,255,.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .proof-item {
+      grid-template-columns: 22px 1fr;
+    }
+
+    .proof-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #4f8df7;
+      background: rgba(79,141,247,.12);
+      border: 1px solid rgba(79,141,247,.18);
+    }
+
+    .proof-item.time .proof-icon { color: #4fbf86; background: rgba(79,191,134,.13); border-color: rgba(79,191,134,.18); }
+    .proof-item.update .proof-icon { color: #8b5cf6; background: rgba(139,92,246,.13); border-color: rgba(139,92,246,.18); }
+
+    .proof-title {
+      font-size: .70rem;
+      white-space: nowrap;
+    }
+
+    .proof-copy {
+      margin-top: 2px;
+      font-size: .67rem;
+    }
+
+    @media (max-width: 1240px) {
+      .hero-grid { grid-template-columns: 1fr; max-width: 980px; }
+      .visual { justify-self: center; max-width: 780px; margin-bottom: 56px; }
+      .proof-bar { position: relative; left: auto; bottom: auto; width: min(790px, calc(100% - 40px)); margin: -46px auto 0; }
+    }
+
+    @media (max-width: 980px) {
+      .header { grid-template-columns: auto 1fr; }
+      .nav { display: none; }
+      .header-actions { justify-self: end; }
+      .header-btn.secondary { display: none; }
+      .proof-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-title { white-space: normal; }
+    }
+
+    @media (max-width: 760px) {
+      .header { width: min(100% - 24px, 1488px); padding: 0 14px; min-height: 64px; border-radius: 18px; }
+      .brand { min-width: 0; }
+      .brand span { display: none; }
+      .header-btn.primary { min-width: 0; padding: 0 14px; }
+      .hero { padding-top: 40px; }
+      .hero-grid { width: min(100% - 28px, 980px); }
+      .heading { max-width: 100%; font-size: clamp(2.42rem, 11.5vw, 3.65rem); line-height: .99; }
+      .chips { width: 100%; max-width: 100%; gap: 8px; }
+      .chip-break { display: none; }
+      .chip { height: 30px; padding: 0 12px 0 9px; font-size: .76rem; }
+      .primary-cta { width: 100%; }
+      .trust-strip, .proof-bar { position: relative; left: auto; bottom: auto; transform: none; width: 100%; margin-top: 14px; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header-shell">
+    <div class="header">
+      <a class="brand" href="#">
+        <span class="brand-mark">VŠ</span>
+        <span><strong>VŠ efektivně</strong><span>balíčky pro závěrečné práce</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Hlavní navigace">
+        <a href="#">O autorovi</a>
+        <a href="#">Kontakt</a>
+        <a href="#">Balíčky</a>
+        <a href="#">Články</a>
+        <a href="#">Obchodní podmínky</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-btn primary" href="#">Prozkoumat balíčky <span aria-hidden="true">›</span></a>
+        <a class="header-btn secondary" href="#">Prozkoumat články <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="copy">
+          <div class="badge">✧ Praktické balíčky pro vysokoškoláky</div>
+
+          <h1 class="heading">
+            Dopište závěrečnou práci <span class="gradient">s&nbsp;jasným postupem.</span>
+            Bez chaosu a zbytečných nervů.
+          </h1>
+
+          <p class="lead">
+            Získejte praktické materiály, metodickou oporu a kontrolní postupy od akademika,
+            který ví, co vedoucí a komise skutečně hodnotí. Ne obecné rady z internetu,
+            ale strukturu, kterou můžete použít hned.
+          </p>
+
+          <div class="chips" aria-label="Oblasti podpory">
+            <span class="chip"><i>↶</i>Cíle práce</span>
+            <span class="chip"><i>▣</i>Metodika</span>
+            <span class="chip"><i>⇱</i>Sběr dat</span>
+            <span class="chip"><i>✦</i>Práce s AI</span>
+            <span class="chip"><i>✣</i>Analytická část</span>
+            <span class="chip-break" aria-hidden="true"></span>
+            <span class="chip"><i>⟐</i>Rešerše</span>
+            <span class="chip"><i>◌</i>Výzkumné metody</span>
+            <span class="chip"><i>◔</i>Obhajoba</span>
+          </div>
+
+          <div class="cta-row">
+            <a class="primary-cta" href="#">Prozkoumat balíčky <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="visual-frame">
+            <img src="assets/hero.png" alt="Student při psaní závěrečné práce s metodickou podporou">
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <span class="trust-icon">⌁</span>
+              <span><b class="trust-title">Jasná struktura</b><small class="trust-copy">Krok za krokem</small></span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">▣</span>
+              <span><b class="trust-title">Metodická opora</b><small class="trust-copy">Od akademika</small></span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">◷</span>
+              <span><b class="trust-title">Méně stresu</b><small class="trust-copy">Více jistoty</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-bar">
+        <div class="proof-item">
+          <span class="proof-icon">✦</span>
+          <span><b class="proof-title">Tvořeno akademikem</b><small class="proof-copy">Praxe z výuky i komisí</small></span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon">✓</span>
+          <span><b class="proof-title">Okamžitě použitelné</b><small class="proof-copy">Šablony, checklisty, příklady</small></span>
+        </div>
+        <div class="proof-item time">
+          <span class="proof-icon">◷</span>
+          <span><b class="proof-title">Šetří čas a stres</b><small class="proof-copy">Jasný postup krok za krokem</small></span>
+        </div>
+        <div class="proof-item update">
+          <span class="proof-icon">↻</span>
+          <span><b class="proof-title">Pravidelně aktualizováno</b><small class="proof-copy">Podle metodik a trendů</small></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
